@@ -19,11 +19,11 @@
   <script>
     const userAgent = navigator.userAgent;
     const match = userAgent.match(/PlayStation 5\/(\d+\.\d+)/);
-    const result = match : null;
+    const result = match?.[1] || null;
     if (result == "14.42")
     {
       document.getElementById("version").textContent = "Your firmware version: 14.42";
-    } else if (match !== "14.42") {
+    } else if (result !== "14.42" && match?.[0]) {
       document.getElementById("version").textContent = "Your firmware version is not supported.";
     } else {
       document.getElementById("version").textContent = "You are currently not on the right system.";
