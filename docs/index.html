@@ -5,12 +5,29 @@
   body {
     background-color:black;
   }
+  h1 {
+    color:#158a34;
+  }
   small {
-    color:deepskyblue;
+    color:#158a34;
   }
 </style>
 </head>
 <body>
-  <small>Hello World</small>
+  <small id="version" style="display:block; text-align:center;"></small>
+  <h1 style="display:block; padding-top:80px; text-align:center; font-size:50px">Renion</h1>
+  <script>
+    const userAgent = navigator.userAgent;
+    const match = userAgent.match(/PlayStation 5\/(\d+\.\d+)/);
+    const result = match : null;
+    if (result == "14.42")
+    {
+      document.getElementById("version").textContent = "Your firmware version: 14.42";
+    } else if (match !== "14.42") {
+      document.getElementById("version").textContent = "Your firmware version is not supported.";
+    } else {
+      document.getElementById("version").textContent = "You are currently not on the right system.";
+    }
+  </script>
 </body>
 </html>
